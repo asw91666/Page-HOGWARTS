@@ -45,11 +45,7 @@
   <meta name="citation_author" content="Chang, Ju Yong">
   <meta name="citation_publication_date" content="2026">
   <meta name="citation_conference_title" content="Advances in Neural Information Processing Systems">
-  <!-- OPTIONAL PDF_URL:
-       citation_pdf_url에는 Google Drive /view 페이지가 아닌 PDF 자체의 URL을 사용하세요.
-       같은 사이트에 PDF를 올린 경우, 실제 주소로 바꾸고 아래 줄의 주석을 해제하세요.
-       <meta name="citation_pdf_url" content="PROJECT_PAGE_URL/static/pdfs/paper.pdf">
-  -->
+  <meta name="citation_pdf_url" content="https://openreview.net/pdf?id=eBZJLTaCK2">
   <meta name="theme-color" content="#2563eb">
 
   <!-- 기존 템플릿의 static 폴더를 그대로 유지하세요. -->
@@ -67,11 +63,11 @@
     .demo-video { display: block; width: 100%; height: auto; border-radius: 12px; background: #111827; }
     .demo-link { margin-top: 0.75rem; }
     .project-mark { display: block; font-size: 4.5rem; line-height: 1.2; margin-bottom: 0.35rem; }
-    .publication-links .arxiv-disabled { opacity: 0.5; cursor: not-allowed; }
+    .publication-links .link-block > .button { margin: 8px 4px; }
+    .publication-video iframe { border: 0; }
     @media (max-width: 600px) { .project-mark { font-size: 3.5rem; } }
     #bibtex-code { overflow-x: auto; }
     #copy-status { margin-left: 0.5rem; }
-    .publication-links .link-block .button { margin: 8px 4px;}
   </style>
 
   <script type="application/ld+json">
@@ -136,7 +132,7 @@
               <div class="column has-text-centered">
                 <div class="publication-links">
                   <span class="link-block">
-                    <a href="https://drive.google.com/file/d/1zr2c1yc76dXAb1RGEVoVRM4cyUAo-J64/view" target="_blank" rel="noopener noreferrer"
+                    <a href="https://openreview.net/pdf?id=eBZJLTaCK2" target="_blank" rel="noopener noreferrer"
                        class="external-link button is-normal is-rounded is-dark">
                       <span class="icon"><i class="fas fa-file-pdf" aria-hidden="true"></i></span>
                       <span>Paper</span>
@@ -146,16 +142,15 @@
                     <a href="https://github.com/asw91666/HOGWARTS_RELEASE" target="_blank" rel="noopener noreferrer"
                        class="external-link button is-normal is-rounded is-dark">
                       <span class="icon"><i class="fab fa-github" aria-hidden="true"></i></span>
-                      <span>Code</span>
+                      <span>GitHub</span>
                     </a>
                   </span>
-                  <!-- arXiv URL이 준비되면 이 disabled button을 실제 href가 있는 a 태그로 교체하세요. -->
                   <span class="link-block">
-                    <button type="button" class="button is-normal is-rounded is-dark arxiv-disabled"
-                            disabled aria-disabled="true" title="arXiv link is not available yet">
-                      <span class="icon"><i class="fas fa-file-alt" aria-hidden="true"></i></span>
-                      <span>arXiv</span>
-                    </button>
+                    <a href="https://openreview.net/forum?id=eBZJLTaCK2#discussion" target="_blank" rel="noopener noreferrer"
+                       class="external-link button is-normal is-rounded is-dark">
+                      <span class="icon"><i class="fas fa-comments" aria-hidden="true"></i></span>
+                      <span>OpenReview</span>
+                    </a>
                   </span>
                 </div>
               </div>
@@ -189,6 +184,32 @@
             <h2 class="title is-3" id="abstract-title">Abstract</h2>
             <div class="content has-text-justified">
               <p>Estimating 6-degrees-of-freedom (6DoF) head pose from a single RGB image remains challenging under strong perspective distortion. We observe that the widely used design choice of rectangular face cropping introduces a geometric inconsistency. This leads not only to image--label mismatch under 2D rotation augmentation but also exacerbates perspective ambiguity, making it difficult to distinguish projection distortion from the actual appearance and pose of faces located near the image periphery. To address this issue, we propose HOGWARTS, a geometry-driven framework that combines established virtual-camera normalization via homography warping with a dynamic virtual bounding-box correction for metric 6DoF head pose estimation. By explicitly defining a virtual camera that shares the optical center with the original camera and warping the input image into this space, our method compensates for off-axis distortion in a geometrically consistent manner. However, with the virtual focal length held fixed, retaining the original bounding-box size after image normalization leaves a position-dependent scale factor in the regression targets of the pinhole-based translation formulation. We analytically characterize this dependence and derive a dynamic virtual bounding-box correction that separates this geometric factor from the translation parameters learned by the network. Consequently, HOGWARTS enables more geometrically consistent and robust 6DoF pose estimation across varying image locations. Experimental results on the ARKitFace and BIWI datasets demonstrate that HOGWARTS consistently outperforms prior methods under severe perspective distortion as well as in cross-domain settings.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- YouTube video: 기본 템플릿의 publication-video iframe 방식 -->
+    <section class="hero is-small is-light" id="video-presentation" aria-labelledby="video-presentation-title">
+      <div class="hero-body">
+        <div class="container is-max-desktop">
+          <h2 class="title is-3 has-text-centered" id="video-presentation-title">Video Presentation</h2>
+          <div class="columns is-centered has-text-centered">
+            <div class="column is-four-fifths">
+              <div class="publication-video">
+                <iframe id="youtube-video"
+                        src="https://www.youtube.com/embed/l3OBE8HzgUk"
+                        title="HOGWARTS video presentation"
+                        width="560" height="315"
+                        loading="lazy"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allowfullscreen></iframe>
+              </div>
+              <p class="demo-link">
+                <a href="https://youtu.be/l3OBE8HzgUk" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+              </p>
             </div>
           </div>
         </div>
